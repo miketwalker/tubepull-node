@@ -1,0 +1,69 @@
+{
+  "name": "tubepull-api",
+  "version": "0.1.0",
+  "description": "Official TypeScript SDK for the TubePull video download API: download YouTube, TikTok, Instagram, Reddit, X and Twitch videos as MP4 or MP3 from Node.js.",
+  "keywords": [
+    "tubepull",
+    "video-download-api",
+    "youtube-download-api",
+    "tiktok-api",
+    "instagram-api",
+    "reddit-video",
+    "twitter-video",
+    "mp3",
+    "mp4",
+    "sdk",
+    "typescript",
+    "nodejs",
+    "openapi"
+  ],
+  "homepage": "https://tubepull.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/miketwalker/tubepull-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/miketwalker/tubepull-node/issues"
+  },
+  "license": "MIT",
+  "author": "Moondust Studios <mike@moonduststudios.com>",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

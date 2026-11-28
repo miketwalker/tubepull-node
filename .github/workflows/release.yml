@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/tubepull-api
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC) and provenance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or newer.
+      - run: npm install -g npm@latest
+      - name: Check tag matches package version
+        run: |
+          pkg="v$(node -p 'require("./package.json").version')"
+          src="v$(node -p 'require("fs").readFileSync("src/version.ts","utf8").match(/"(.+)"/)[1]')"
+          test "$pkg" = "$GITHUB_REF_NAME" && test "$src" = "$GITHUB_REF_NAME" || {
+            echo "tag $GITHUB_REF_NAME, package.json $pkg, src/version.ts $src"; exit 1; }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      # Uses trusted publishing when it is configured on npmjs.com. Otherwise
+      # npm falls back to the NPM_TOKEN secret (a granular automation token).
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
