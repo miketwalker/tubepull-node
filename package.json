@@ -1,14 +1,13 @@
 {
   "name": "tubepull-api",
   "version": "0.1.0",
-  "description": "Official TypeScript SDK for the TubePull video download API: download YouTube, TikTok, Instagram, Reddit, X and Twitch videos as MP4 or MP3 from Node.js.",
+  "description": "Official TypeScript SDK for the TubePull video download API: download YouTube, TikTok, Instagram, X and Twitch videos as MP4 or MP3 from Node.js.",
   "keywords": [
     "tubepull",
     "video-download-api",
     "youtube-download-api",
     "tiktok-api",
     "instagram-api",
-    "reddit-video",
     "twitter-video",
     "mp3",
     "mp4",
