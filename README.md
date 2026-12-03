@@ -4,7 +4,7 @@
 [![CI](https://github.com/miketwalker/tubepull-node/actions/workflows/ci.yml/badge.svg)](https://github.com/miketwalker/tubepull-node/actions/workflows/ci.yml)
 [![types](https://img.shields.io/npm/types/tubepull-api.svg)](https://www.npmjs.com/package/tubepull-api)
 
-**`tubepull-api` is the official Node.js and TypeScript SDK for the [TubePull video download API](https://tubepull.com/developers).** Give it a public YouTube, TikTok, Instagram, Reddit, X (Twitter), Twitch, Facebook or Vimeo URL and it returns a finished MP4 or MP3 file on a signed download link. TubePull does the fetching, merging and transcoding. Your code takes three calls: `download()`, `waitFor()`, `saveToFile()`.
+**`tubepull-api` is the official Node.js and TypeScript SDK for the [TubePull video download API](https://tubepull.com/developers).** Give it a public YouTube, TikTok, Instagram, X (Twitter), Twitch, Facebook or Vimeo URL and it returns a finished MP4 or MP3 file on a signed download link. TubePull does the fetching, merging and transcoding. Your code takes three calls: `download()`, `waitFor()`, `saveToFile()`.
 
 ```ts
 import { TubePull } from "tubepull-api";
@@ -117,7 +117,6 @@ Each platform page covers the URL formats it accepts and its quirks:
 - [YouTube download API](https://tubepull.com/developers/youtube-download-api): `youtube.com`, `youtu.be` and `music.youtube.com`, up to 4K
 - [TikTok download API](https://tubepull.com/developers/tiktok-download-api): full and short links, watermark-free MP4
 - [Instagram download API](https://tubepull.com/developers/instagram-download-api): public Reels, posts and carousels. Stories and highlights need a one-time account link
-- [Reddit video download API](https://tubepull.com/developers/reddit-video-download-api): `v.redd.it` video and audio merged into one MP4. Needs a one-time Reddit account link
 - [X (Twitter) video download API](https://tubepull.com/developers/twitter-video-download-api): `x.com`, `twitter.com` and `t.co` links
 - [Twitch download API](https://tubepull.com/developers/twitch-download-api): clips and VODs
 - [Facebook video download API](https://tubepull.com/developers/facebook-video-download-api): public videos and reels
@@ -170,9 +169,13 @@ Retries: the client retries `429 rate_limited` on its own, up to `maxRetries` ti
 - [Developer portal and API keys](https://tubepull.com/developers)
 - [API reference](https://tubepull.com/developers/docs)
 - [OpenAPI 3.1 spec](https://tubepull.com/developers/openapi.json)
-- [Examples: cURL, Python, Node.js](https://github.com/miketwalker/tubepull-video-download-api)
-- [Python SDK (`tubepull` on PyPI)](https://github.com/miketwalker/tubepull-python)
-- [Node.js and TypeScript tutorial: download TikTok, Instagram, Reddit and X videos](https://tubepull.com/blog/download-social-videos-nodejs-typescript-api)
+- [npm package (`tubepull-api`)](https://www.npmjs.com/package/tubepull-api)
+- [Python SDK (`tubepull` on PyPI)](https://pypi.org/project/tubepull/) ([source](https://github.com/miketwalker/tubepull-python))
+- [Examples: cURL, Python, Node.js, PHP, Go](https://github.com/miketwalker/tubepull-video-download-api)
+- [Postman workspace](https://www.postman.com/tubepull/tubepull-developer-api/overview)
+- [RapidAPI Hub listing](https://rapidapi.com/tubepull-tubepull-default/api/tubepull-video-download)
+- [Apify Store Actor](https://apify.com/tubepull/video-downloader)
+- [Node.js and TypeScript REST API tutorial](https://tubepull.com/blog/download-social-videos-nodejs-typescript-api)
 
 ## Acceptable use
 
